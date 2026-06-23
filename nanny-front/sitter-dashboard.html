@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Пет-ситтер</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h1>🐾 Nanny Pro</h1>
+            <p id="userEmail"></p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" data-tab="overview" class="active">📊 Обзор</a></li>
+            <li><a href="#" data-tab="bookings">📅 Заявки</a></li>
+            <li><a href="#" data-tab="services">💼 Мои услуги</a></li>
+            <li><a href="#" data-tab="reviews">⭐ Отзывы обо мне</a></li>
+            <li><a href="#" data-tab="profile">👤 Профиль</a></li>
+        </ul>
+        <button class="logout-btn" style="width: 100%; margin-top: 30px;" onclick="logout()">Выход</button>
+    </aside>
+
+    <main class="main-content">
+
+        <div id="overview-tab" class="tab-content">
+            <div class="header">
+                <h1>Добро пожаловать!</h1>
+                <div id="statusBadge"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="servicesCount">0</h3>
+                    <p>Услуг</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="bookingsCount">0</h3>
+                    <p>Бронирований</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="ratingValue">0.0</h3>
+                    <p>Рейтинг</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="reviewsCount">0</h3>
+                    <p>Отзывов</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Активные заявки</h2>
+                <div id="activeBookings"></div>
+            </div>
+        </div>
+
+        <div id="bookings-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Заявки на бронирование</h1>
+            </div>
+
+            <div class="card">
+                <h2>Новые заявки</h2>
+                <div id="pendingBookings"></div>
+            </div>
+
+            <div class="card">
+                <h2>История</h2>
+                <div id="allBookings"></div>
+            </div>
+        </div>
+
+        <div id="services-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Мои услуги</h1>
+                <button class="btn btn-primary" onclick="showAddServiceModal()">+ Добавить услугу</button>
+            </div>
+
+            <div class="card">
+                <div id="servicesList"></div>
+            </div>
+        </div>
+
+        <div id="reviews-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Отзывы обо мне</h1>
+            </div>
+
+            <div class="card">
+                <div class="stats-grid" style="margin-bottom: 30px;">
+                    <div class="stat-card">
+                        <h3 id="avgRating">0.0</h3>
+                        <p>Средний рейтинг</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalReviews">0</h3>
+                        <p>Всего отзывов</p>
+                    </div>
+                </div>
+
+                <div id="reviewsList"></div>
+            </div>
+        </div>
+
+        <div id="profile-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Мой профиль</h1>
+            </div>
+
+            <div class="card">
+                <div id="profileInfo"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="addServiceModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Добавить услугу</h2>
+            <span class="close-modal" onclick="closeModal('addServiceModal')">&times;</span>
+        </div>
+        <form id="addServiceForm">
+            <div class="form-group">
+                <label>Тип услуги:</label>
+                <select name="type" required>
+                    <option value="walking">Выгул</option>
+                    <option value="boarding">Передержка</option>
+                    <option value="home-care">Уход на дому</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Цена за час (₸):</label>
+                <input type="number" name="price_per_hour" min="500" step="100" required>
+            </div>
+            <div class="form-group">
+                <label>Описание:</label>
+                <textarea name="description" rows="4" placeholder="Опишите вашу услугу..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Добавить услугу</button>
+        </form>
+    </div>
+</div>
+
+<script src="sitter-dashboard.js"></script>
+</body>
+</html>

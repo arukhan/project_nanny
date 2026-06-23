@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Nanny Platform</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h1>🔐 Admin Panel</h1>
+            <p>Администратор</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" data-tab="overview" class="active">📊 Обзор</a></li>
+            <li><a href="#" data-tab="pending">⏳ Заявки нянь</a></li>
+            <li><a href="#" data-tab="users">👥 Пользователи</a></li>
+            <li><a href="#" data-tab="sitters">👨‍💼 Няни</a></li>
+        </ul>
+        <button class="logout-btn" style="width: 100%; margin-top: 30px;" onclick="logout()">Выход</button>
+    </aside>
+
+    <main class="main-content">
+
+        <div id="overview-tab" class="tab-content">
+            <div class="header">
+                <h1>Панель администратора</h1>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalUsers">0</h3>
+                    <p>Всего пользователей</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalSitters">0</h3>
+                    <p>Нянь</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pendingCount">0</h3>
+                    <p>На модерации</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="approvedCount">0</h3>
+                    <p>Одобрено</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Последние пользователи</h2>
+                <div id="recentUsers"></div>
+            </div>
+        </div>
+
+        <div id="pending-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Заявки нянь на модерацию</h1>
+            </div>
+
+            <div class="card">
+                <div id="pendingSitters"></div>
+            </div>
+        </div>
+
+        <div id="users-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Все пользователи</h1>
+            </div>
+
+            <div class="card">
+                <div id="usersList"></div>
+            </div>
+        </div>
+
+        <div id="sitters-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Список нянь</h1>
+            </div>
+
+            <div class="card">
+                <div id="sittersList"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="sitterDetailsModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Детали няни</h2>
+            <span class="close-modal" onclick="closeModal('sitterDetailsModal')">&times;</span>
+        </div>
+        <div id="sitterDetailsContent"></div>
+    </div>
+</div>
+
+<script src="admin-dashboard.js"></script>
+</body>
+</html>

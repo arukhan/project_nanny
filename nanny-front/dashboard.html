@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Владелец</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h1>🐾 Nanny</h1>
+            <p id="userEmail"></p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" data-tab="overview" class="active">📊 Обзор</a></li>
+            <li><a href="#" data-tab="pets">🐕 Мои питомцы</a></li>
+            <li><a href="#" data-tab="bookings">📅 Бронирования</a></li>
+            <li><a href="#" data-tab="search">🔍 Найти няню</a></li>
+            <li><a href="#" data-tab="reviews">⭐ Мои отзывы</a></li>
+        </ul>
+        <button class="logout-btn" style="width: 100%; margin-top: 30px;" onclick="logout()">Выход</button>
+    </aside>
+
+    <main class="main-content">
+        <!-- ОБЗОР -->
+        <div id="overview-tab" class="tab-content">
+            <div class="header">
+                <h1>Добро пожаловать!</h1>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="petsCount">0</h3>
+                    <p>Питомцев</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="bookingsCount">0</h3>
+                    <p>Бронирований</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="reviewsCount">0</h3>
+                    <p>Отзывов</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Недавние бронирования</h2>
+                <div id="recentBookings"></div>
+            </div>
+        </div>
+
+        <div id="pets-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Мои питомцы</h1>
+                <button class="btn btn-primary" onclick="showAddPetModal()">+ Добавить питомца</button>
+            </div>
+
+            <div class="card">
+                <div id="petsList"></div>
+            </div>
+        </div>
+
+        <div id="bookings-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Мои бронирования</h1>
+                <button class="btn btn-primary" onclick="showCreateBookingModal()">+ Новое бронирование</button>
+            </div>
+
+            <div class="card">
+                <div id="bookingsList"></div>
+            </div>
+        </div>
+
+        <div id="search-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Найти няню</h1>
+            </div>
+
+            <div class="card">
+                <div class="form-group">
+                    <label>Тип услуги:</label>
+                    <select id="serviceTypeFilter">
+                        <option value="">Все услуги</option>
+                        <option value="walking">Выгул</option>
+                        <option value="boarding">Передержка</option>
+                        <option value="home-care">Уход на дому</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Локация:</label>
+                    <input type="text" id="locationFilter" placeholder="Например: Алматы">
+                </div>
+                <button class="btn btn-primary" onclick="searchServices()">Искать</button>
+            </div>
+
+            <div class="card">
+                <h2>Результаты поиска</h2>
+                <div id="searchResults"></div>
+            </div>
+        </div>
+
+        <div id="reviews-tab" class="tab-content" style="display: none;">
+            <div class="header">
+                <h1>Мои отзывы</h1>
+            </div>
+
+            <div class="card">
+                <div id="reviewsList"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="addPetModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Добавить питомца</h2>
+            <span class="close-modal" onclick="closeModal('addPetModal')">&times;</span>
+        </div>
+        <form id="addPetForm">
+            <div class="form-group">
+                <label>Имя:</label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="form-group">
+                <label>Тип:</label>
+                <select name="type" required>
+                    <option value="cat">Кошка</option>
+                    <option value="dog">Собака</option>
+                    <option value="rodent">Грызун</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Возраст:</label>
+                <input type="number" name="age" min="0" max="30" required>
+            </div>
+            <div class="form-group">
+                <label>Особенности:</label>
+                <textarea name="notes" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Добавить</button>
+        </form>
+    </div>
+</div>
+
+<div id="createBookingModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Новое бронирование</h2>
+            <span class="close-modal" onclick="closeModal('createBookingModal')">&times;</span>
+        </div>
+        <form id="createBookingForm">
+            <div class="form-group">
+                <label>Питомец:</label>
+                <select name="pet_id" id="bookingPetSelect" required></select>
+            </div>
+            <div class="form-group">
+                <label>ID няни:</label>
+                <input type="number" name="sitter_id" required>
+            </div>
+            <div class="form-group">
+                <label>ID услуги:</label>
+                <input type="number" name="service_id" required>
+            </div>
+            <div class="form-group">
+                <label>Начало:</label>
+                <input type="datetime-local" name="start_time" required>
+            </div>
+            <div class="form-group">
+                <label>Конец:</label>
+                <input type="datetime-local" name="end_time" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Создать бронирование</button>
+        </form>
+    </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
